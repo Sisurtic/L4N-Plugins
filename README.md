@@ -6,12 +6,12 @@
 
 | 插件 | 说明 |
 |---|---|
-| [PluginCore 0.24.22](https://github.com/Sisurtic/L4N-Plugins/releases/tag/plugincore-v0.24.22) | PluginCore 为插件提供统一的事件总线、绘制调度、跨插件通道、实体与面板数据访问、颜色平台与自绘菜单。 |
-| [InfoList 1.6.19](https://github.com/Sisurtic/L4N-Plugins/releases/tag/infolist-v1.6.19) | 将指定数据常驻绘制，可自定义字号/位置/颜色阈值等。 |
-| [ThreatAlert 0.79.12](https://github.com/Sisurtic/L4N-Plugins/releases/tag/threatalert-v0.79.12) | 在画面上标记进入设定距离的感染者。 |
-| [GlowMark 0.135](https://github.com/Sisurtic/L4N-Plugins/releases/tag/glowmark-v0.135) | 为武器、道具与感染者加上高亮标记，隔墙也能看见。 |
-| [SkillReport 0.7.15](https://github.com/Sisurtic/L4N-Plugins/releases/tag/skillreport-v0.7.15) | 把做到的技巧动作播报进击杀面板。 |
-| [NavGuide 0.2.24](https://github.com/Sisurtic/L4N-Plugins/releases/tag/navguide-v0.2.24) | 在地图上画出通往终点的导航路线，并标出走不到的区域。 |
+| [PluginCore 0.24.25](https://github.com/Sisurtic/L4N-Plugins/releases/tag/plugincore-v0.24.25) | PluginCore 为插件提供统一的事件总线、绘制调度、跨插件通道、实体与面板数据访问、颜色平台与自绘菜单。 |
+| [InfoList 1.6.20](https://github.com/Sisurtic/L4N-Plugins/releases/tag/infolist-v1.6.20) | 将指定数据常驻绘制，可自定义字号/位置/颜色阈值等。 |
+| [ThreatAlert 0.79.13](https://github.com/Sisurtic/L4N-Plugins/releases/tag/threatalert-v0.79.13) | 在画面上标记进入设定距离的感染者。 |
+| [GlowMark 0.136](https://github.com/Sisurtic/L4N-Plugins/releases/tag/glowmark-v0.136) | 为武器、道具与感染者加上高亮标记，隔墙也能看见。 |
+| [SkillReport 0.7.16](https://github.com/Sisurtic/L4N-Plugins/releases/tag/skillreport-v0.7.16) | 把做到的技巧动作播报进击杀面板。 |
+| [NavGuide 0.2.25](https://github.com/Sisurtic/L4N-Plugins/releases/tag/navguide-v0.2.25) | 在地图上画出通往终点的导航路线，并标出走不到的区域。 |
 
 Left 4 Dead 2 的 L4N 宿主插件平台。PluginCore 为插件提供统一的事件总线、绘制调度、跨插件通道、实体与面板数据访问、颜色平台与自绘菜单；插件只需实现 `IL4NPlugin` 接口并在绑定时读取接口表，即可使用平台的全部服务。
 
@@ -29,7 +29,7 @@ Left 4 Dead 2 的 L4N 宿主插件平台。PluginCore 为插件提供统一的�
 
 1. 从 Releases 下载与接口版本匹配的 `L4N_PluginCore.dll`，放入 L4N 宿主的插件目录。
 2. 自己的插件在代码中包含 `l4n_plugincore_api.h`，通过宿主的插件接口取得 PluginCore 接口表后按版本判读使用；接口表只追加不改动，按 `size` 与 `version` 判读可用字段。
-3. 当前版本：PluginCore 0.24.22 / API v17。
+3. 当前版本：PluginCore 0.24.25 / API v17。
 
 ## 许可
 
