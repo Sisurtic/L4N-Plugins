@@ -1,5 +1,16 @@
 # L4N PluginCore 平台
 
+## 插件介绍
+
+已发布的插件（DLL 在各自的 Release 里下载）：
+
+- **PluginCore 0.24.22**：PluginCore 为插件提供统一的事件总线、绘制调度、跨插件通道、实体与面板数据访问、颜色平台与自绘菜单。[下载](https://github.com/Sisurtic/L4N-Plugins/releases/tag/plugincore-v0.24.22)
+- **InfoList 1.6.19**：将指定数据常驻绘制，可自定义字号/位置/颜色阈值等。[下载](https://github.com/Sisurtic/L4N-Plugins/releases/tag/infolist-v1.6.19)
+- **ThreatAlert 0.79.12**：在画面上标记进入设定距离的感染者。[下载](https://github.com/Sisurtic/L4N-Plugins/releases/tag/threatalert-v0.79.12)
+- **GlowMark 0.135**：为武器、道具与感染者加上高亮标记，隔墙也能看见。[下载](https://github.com/Sisurtic/L4N-Plugins/releases/tag/glowmark-v0.135)
+- **SkillReport 0.7.15**：把做到的技巧动作播报进击杀面板。[下载](https://github.com/Sisurtic/L4N-Plugins/releases/tag/skillreport-v0.7.15)
+- **NavGuide 0.2.24**：在地图上画出通往终点的导航路线，并标出走不到的区域。[下载](https://github.com/Sisurtic/L4N-Plugins/releases/tag/navguide-v0.2.24)
+
 Left 4 Dead 2 的 L4N 宿主插件平台。PluginCore 为插件提供统一的事件总线、绘制调度、跨插件通道、实体与面板数据访问、颜色平台与自绘菜单；插件只需实现 `IL4NPlugin` 接口并在绑定时读取接口表，即可使用平台的全部服务。
 
 本仓库只发布**接口包与编译好的平台 DLL**。PluginCore 本体与各功能插件均为闭源，不在此发布。
