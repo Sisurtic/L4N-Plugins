@@ -6,7 +6,7 @@
 
 | 插件 | 说明 |
 |---|---|
-| [PluginCore](https://sisurtic.github.io/L4N-Plugins/plugincore) | PluginCore 为插件提供统一的事件总线、绘制调度、跨插件通道、实体与面板数据访问、颜色平台与自绘菜单。 |
+| [PluginCore](https://sisurtic.github.io/L4N-Plugins/plugincore) | 为插件提供统一的事件总线、绘制调度、跨插件通道、实体与面板数据访问、颜色平台与自绘菜单。 |
 | [InfoList](https://sisurtic.github.io/L4N-Plugins/infolist) | 将指定数据常驻绘制，可自定义字号/位置/颜色阈值等。 |
 | [ThreatAlert](https://sisurtic.github.io/L4N-Plugins/threatalert) | 在画面上标记进入设定距离的感染者。 |
 | [GlowMark](https://sisurtic.github.io/L4N-Plugins/glowmark) | 为武器、道具与感染者加上高亮标记，隔墙也能看见。 |
