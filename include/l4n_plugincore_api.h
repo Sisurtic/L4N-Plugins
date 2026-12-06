@@ -16,7 +16,7 @@
 //     用;回调里不要阻塞、不要做长时间工作。
 #pragma once
 
-#define L4N_PLUGINCORE_API_VERSION 17
+#define L4N_PLUGINCORE_API_VERSION 18
 #define L4N_PLUGINCORE_MODULE_NAME L"L4N_PluginCore.dll"
 #define L4N_PLUGINCORE_GETAPI_SYMBOL "L4NPluginCore_GetApi"
 
@@ -276,8 +276,9 @@ struct L4NPluginCoreApi {
     // 通过才调用;面板由核心内部定位。type 1 = 击杀类。
     bool (*PzAddRecord)(int type, void* actorEnt, void* targetEnt);
     // 整条改写:写文本并同步背景条(绝对式,0.2.1 起:背景宽
-    // = 文本宽 + 每图锁存的实测边距 bgPad;对齐位移按面板自
-    // 身对齐模式与当前宽算)。消费者不要自己动背景几何。
+    // = 文本宽 + 平台记住的实测边距 bgPad(跨图跨会话持
+    // 久,干净样本持续核对订正,0.24.29);对齐位移按面板
+    // 自身对齐模式与当前宽算)。消费者不要自己动背景几何。
     void (*PzRewriteLabel)(void* label, const WCHAR* text);
 
     // ---- (v2)实体数据(只取数据,不做判定) ----
@@ -392,10 +393,12 @@ struct L4NPluginCoreApi {
     // 按 owner 整体替换登记(语义见上方 L4NColorUse 节):
     // 每次调用先清该 owner 的旧集合再装新集合,count=0 =
     // 清空;UnsubscribeAll 连带清。返回 false = 参数非法
-    // (pluginName/条目校验不过)或表满(owner 上限 8、单
-    // owner 条目上限 128)。登记不要求 colorName 已在注
-    // 册表中定义(可先引用后定义;解析回退归 ColorResolve
-    // 口径)。读侧,不受总开关门控。
+    // (pluginName/条目校验不过)或内存分配失败——登记存
+    // 储自 0.24.21 起为动态结构,无 owner / 条目条数上
+    // 限(本注释随 v18 同步,旧「上限 8 / 128」文案作
+    // 废)。登记不要求 colorName 已在注册表中定义(可先
+    // 引用后定义;解析回退归 ColorResolve 口径)。读侧,
+    // 不受总开关门控。
     bool (*RegisterColorUses)(void* owner, const char* pluginName, const L4NColorUse* uses, unsigned count);
     // ---- v14(0.23.0):菜单行默认值供给(语义见上方 v14 节) ----
     // buildEx 内调用:按描述符下标给本页可调行供给出厂默认
@@ -417,6 +420,13 @@ struct L4NPluginCoreApi {
     // actionEx 以 L4N_MK_SELECT 通知。旧核心无此字段,消费
     // 者按 version/size/指针判读后才可调用。
     bool (*MenuSetSelectNotify)(void* owner, bool want);
+    // ---- v18(0.24.29):服务器 vanilla 代存查询 ----
+    // 返回平台代存的最近一次 server_spawn 的 vanilla 原
+    // 值(-1 = 未知 / 0 / 1)。平台内部观察不随总开关停
+    // (窄例外:关着时只记这一个字节),断开连接清回未
+    // 知。读侧,不设总开关门禁(数据获取);平台只存原始
+    // 事实,是否据此锁定/限距等结论归消费者自家政策。
+    int (*ServerVanilla)();
 };
 
 // ---- (v14)菜单行默认值通道 ----
@@ -498,6 +508,28 @@ struct L4NPluginCoreApi {
 // 性;不可用(旧核心)时不订阅 —— 依赖选中态的功能(如按
 // 选中行预览)自动失效,其余行为不变。绑定请求字面量
 // 不改。
+
+// ---- (v18)服务器 vanilla 平台代存 ----
+// server_spawn 是一次性事件:消费者在进服那一刻没在听
+// (平台总开关关着时核心不分发、或插件绑定晚于事件),
+// 该事件的 vanilla 字段就整会话无从补读(客户端状态里
+// 没有常驻副本,GlowMark 0.138 / ThreatAlert 0.79.16 批
+// 已实证)。平台自 0.24.29 起内部常驻观察 server_spawn
+// 并锁存 vanilla 原值,消费者经 ServerVanilla() 现查
+// ——把事件单驱动的事实变成可轮询的平台事实,与
+// sv_pure 的现读同待遇。锁存纪律:平台总开关关闭期间
+// 观察不停止(用户批准的窄例外:关着时平台只记这一
+// 个字节,不分发、不落日志、不提供其他服务);断开连
+// 接(离图)清回 -1 未知,与消费者既有的离场复位同口
+// 径。平台只存原始事实(-1 / 0 / 1),不做「是否禁
+// mod」之类判定——政策结论(锁定总开关、距离减半
+// 等)全在消费者(耦合界限:平台只存原始事实、不存
+// 结论,用户 2026-12-05 定)。
+// 判读纪律(与既有 feature-gate 同款):消费者在绑定时
+// 按 version>=18 && size 覆盖本字段 && 指针非空判一次
+// 可用性;不可用(旧核心)时退回自家事件路径,vanilla
+// 错过即整会话未知(0.24.29 之前的既有行为)。绑定请
+// 求字面量不改。
 
 // 消费者绑定示例:
 //   using GetApiFn = const L4NPluginCoreApi* (__cdecl*)(unsigned);
