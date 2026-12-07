@@ -12,6 +12,7 @@
 | [GlowMark](https://sisurtic.github.io/L4N-Plugins/glowmark) | 为武器、道具与感染者加上高亮标记，隔墙也能看见。 |
 | [SkillReport](https://sisurtic.github.io/L4N-Plugins/skillreport) | 把做到的技巧动作播报进击杀面板。 |
 | [NavGuide](https://sisurtic.github.io/L4N-Plugins/navguide) | 在地图上画出通往终点的导航路线，并标出走不到的区域。 |
+| [DemoManager](https://sisurtic.github.io/L4N-Plugins/demomanager) | 自动或手动录制 demo、管理已录制的 demo 文件，并可为 demo 播放设置 Tick、Lerp 与刷新率。 |
 
 Left 4 Dead 2 的 L4N 宿主插件平台。PluginCore 为插件提供统一的事件总线、绘制调度、跨插件通道、实体与面板数据访问、颜色平台与自绘菜单；插件只需实现 `IL4NPlugin` 接口并在绑定时读取接口表，即可使用平台的全部服务。
 
